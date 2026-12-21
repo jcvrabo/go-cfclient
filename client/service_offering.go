@@ -17,6 +17,7 @@ type ServiceOfferingListOptions struct {
 	Names              Filter `qs:"names"`
 	ServiceBrokerGUIDs Filter `qs:"service_broker_guids"`
 	ServiceBrokerNames Filter `qs:"service_broker_names"`
+	BrokerCatalogIDs   Filter `qs:"broker_catalog_ids"`
 	SpaceGUIDs         Filter `qs:"space_guids"`
 	OrganizationGUIDs  Filter `qs:"organization_guids"`
 	Available          *bool  `qs:"available"`

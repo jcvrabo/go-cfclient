@@ -53,6 +53,41 @@ func TestServiceOfferings(t *testing.T) {
 			},
 		},
 		{
+			Description: "List service offerings by broker catalog IDs with other filters",
+			Route: testutil.MockRoute{
+				Method:      "GET",
+				Endpoint:    "/v3/service_offerings",
+				QueryString: "broker_catalog_ids=catalog-id-1,catalog-id-2&names=database&page=1&per_page=50&service_broker_names=broker&space_guids=adce414f-13ed-4e84-9c95-abf5208c013a",
+				Output:      g.SinglePaged(so),
+				Status:      http.StatusOK,
+			},
+			Expected: g.Array(so),
+			Action: func(c *client.Client, t *testing.T) (any, error) {
+				opts := client.NewServiceOfferingListOptions()
+				opts.BrokerCatalogIDs.EqualTo("catalog-id-1", "catalog-id-2")
+				opts.Names.EqualTo("database")
+				opts.ServiceBrokerNames.EqualTo("broker")
+				opts.SpaceGUIDs.EqualTo("adce414f-13ed-4e84-9c95-abf5208c013a")
+				offerings, _, err := c.ServiceOfferings.List(context.Background(), opts)
+				return offerings, err
+			},
+		},
+		{
+			Description: "List service offerings without a broker catalog ID filter",
+			Route: testutil.MockRoute{
+				Method:      "GET",
+				Endpoint:    "/v3/service_offerings",
+				QueryString: "page=1&per_page=50",
+				Output:      g.SinglePaged(so),
+				Status:      http.StatusOK,
+			},
+			Expected: g.Array(so),
+			Action: func(c *client.Client, t *testing.T) (any, error) {
+				offerings, _, err := c.ServiceOfferings.List(context.Background(), nil)
+				return offerings, err
+			},
+		},
+		{
 			Description: "Update service offering",
 			Route: testutil.MockRoute{
 				Method:   "PATCH",
